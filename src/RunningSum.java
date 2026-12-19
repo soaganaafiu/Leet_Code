@@ -1,5 +1,7 @@
-class Solution {
-    public int[] RunningSum(int[] nums) {
+import java.util.Arrays;
+
+public class RunningSum {
+    public static int[] runningSum(int[] nums) {
         int len = nums.length;
 
         int previous = 0;
@@ -14,5 +16,13 @@ class Solution {
         }
 
         return answer;
+    }
+
+    public static void main(String[] args){
+        int [] nums = {3, 4, 7, 4, 3};
+
+        int[] result = runningSum(nums);
+
+        System.out.print(Arrays.toString(result));
     }
 }

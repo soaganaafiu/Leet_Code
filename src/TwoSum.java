@@ -2,23 +2,21 @@ import java.util.HashMap;
 
 class TwoSum {
     public static int[] twoSum(int[] nums, int target) {
-        HashMap<Integer, Integer> answer = new HashMap<>();
 
-        int[] back = new int[2];
+        int[] answer = new int[2];
 
-        for (int index = 0; index < nums.length; index++) {
+        for(int index = 0; index < nums.length; index++){
 
-            int difference = target - nums[index];
+            for(int count  = index + 1; count < nums.length; count++){
 
-            if (answer.containsKey(difference)) {
-                back[0] = answer.get(difference);
-                back[1] = index;
+                if((nums[index] + nums[count]) == target){
+                    answer[0] = index;
+                    answer[1] = count;
+                }
             }
-
-            answer.put(nums[index], index);
         }
 
-        return back;
+        return answer;
     }
 
 
